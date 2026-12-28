@@ -16,7 +16,6 @@ Group: Development/Libraries
 URL: https://github.com/valhalla/valhalla
 
 Source: %{name}-%{version}.tar.gz
-Source1: libvalhalla.pc
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 
 BuildRequires: gcc-c++ cmake
@@ -80,7 +79,7 @@ cd build-rpm
 %cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr \
        -DBUILD_SHARED_LIBS=ON \
        -DENABLE_DATA_TOOLS=OFF -DENABLE_PYTHON_BINDINGS=OFF \
-       -DENABLE_SERVICES=OFF \
+       -DENABLE_SERVICES=OFF -DENABLE_GEOTIFF=OFF \
        -DENABLE_TESTS=OFF -DENABLE_WERROR=OFF -DENABLE_SINGLE_FILES_WERROR=OFF
 
 %{__make} %{?_smp_mflags}
@@ -97,12 +96,6 @@ rm -rf %{buildroot}%{_includedir}/include/cpp-statsd-client
 rm -rf %{buildroot}%{_includedir}/robin_hood.h
 rm -rf %{buildroot}%{_libdir}/cmake/robin_hood
 rm -rf %{buildroot}%{_datadir}/cpp-statsd-client
-
-%if %{defined sailfishos_version} && 0%{?sailfishos_version} >= 40600
-# replace pkg=config file
-rm %{buildroot}%{_libdir}/pkgconfig/libvalhalla.pc
-cp %{SOURCE1} %{buildroot}%{_libdir}/pkgconfig/libvalhalla.pc
-%endif
 
 %clean
 %{__rm} -rf %{buildroot}
