@@ -9,7 +9,7 @@
 
 Summary: Open Source Routing Engine for OpenStreetMap
 Name: valhalla-lite
-Version: 3.4.0
+Version: 3.9.3
 Release: 1%{?dist}
 License: MIT
 Group: Development/Libraries
@@ -17,28 +17,15 @@ URL: https://github.com/valhalla/valhalla
 
 Source: %{name}-%{version}.tar.gz
 Source1: libvalhalla.pc
-Patch0: 0001-drop-cmake-required-version-to-3.8.patch
-Patch1: 0002-Set-boost-version-to-1.66.patch
-Patch2: 0003-cpp-statsd-client-older-cmake.patch
-Patch3: 0004-Update-configuration-for-newer-Protobuf.patch
-Patch4: 0005-PR-4154-gcc13-was-missing-some-std-header-includes.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 
-BuildRequires: gcc-c++ libtool vim-enhanced
-BuildRequires: cmake lua lua-devel
-BuildRequires: jq, protobuf-devel, libcurl-devel >= 7.22.0
-BuildRequires: boost-devel >= 1.51, boost-date-time >= 1.51, boost-filesystem >= 1.51
-BuildRequires: boost-iostreams >= 1.51, boost-regex >= 1.51
-BuildRequires: boost-system >= 1.51
+BuildRequires: gcc-c++ cmake
+BuildRequires: protobuf-devel, libcurl-devel >= 7.22.0
+BuildRequires: boost-devel >= 1.71
 BuildRequires: lz4-devel >= 1.7.3, zlib-devel >= 1.2.8
 %if %{defined sailfishos_version} && 0%{?sailfishos_version} >= 40600
 BuildRequires: protobuf-lite-devel
 %endif
-Requires: protobuf
-Requires: boost-date-time >= 1.51, boost-filesystem >= 1.51
-Requires: boost-iostreams >= 1.51, boost-regex >= 1.51
-Requires: boost-system >= 1.51
-Requires: lz4 >= 1.7.3, zlib >= 1.2.8
 Conflicts: valhalla-devel
 
 %description
@@ -84,15 +71,6 @@ Categories:
 
 %prep
 %setup -q -n %{name}-%{version}/valhalla
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%if %{defined sailfishos_version} && 0%{?sailfishos_version} >= 40600
-%patch3 -p1
-%endif
-%if %{defined sailfishos_version} && 0%{?sailfishos_version} >= 50100
-%patch4 -p1
-%endif
 
 %build
 %{__make} clean || true
