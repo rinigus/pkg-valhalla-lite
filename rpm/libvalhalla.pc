@@ -5,7 +5,7 @@ includedir=${prefix}/include
 
 Name: libvalhalla
 Description: valhalla c++ library
-Version: 3.4.0
+Version: 3.9.3
 Libs: -L${libdir} -lvalhalla
 Libs.private: -pthread -lm
 Requires: zlib protobuf-lite libcurl
